@@ -248,10 +248,51 @@ document.getElementById("profile-button")
   });
 
 // ======================================
-// INITIALIZE
+// LOAD VIDEOS FROM SUPABASE
 // ======================================
 
-displayVideos(videos);
+async function loadVideos() {
+  try {
+    sectionTitle.textContent = "動画を読み込み中...";
+
+    const { data, error } = await supabaseClient
+      .from("videos")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      throw error;
+    }
+
+    const loadedVideos = data.map(video => ({
+      title: video.title,
+      channel: video.channel_name,
+      category: video.category,
+      thumbnail: video.thumbnail_url,
+      views: video.views + "回視聴",
+      time: new Date(video.created_at).toLocaleDateString("ja-JP")
+    }));
+
+    sectionTitle.textContent = "おすすめ動画";
+
+    displayVideos(loadedVideos);
+
+    console.log("動画データ読み込み成功！");
+  } catch (error) {
+    sectionTitle.textContent = "読み込みエラー";
+
+    videoGrid.innerHTML = `
+      <div class="empty-state">
+        <h3>動画を読み込めませんでした</h3>
+        <p>${error.message}</p>
+      </div>
+    `;
+
+    console.error(error);
+  }
+}
+
+loadVideos();
 
 console.log("YanwaTube initialized!");
 

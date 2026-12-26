@@ -4,46 +4,24 @@ alert("STEP 1：script.js開始");
 const SUPABASE_URL = "rkgknztugqaynqfdnvou";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_6GS1S0pKWbk89tlfs73Z3w_MYwZuDoM";
 
-const supabaseClient = window.supabase
-  ? window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY
-    )
-  : null;
-　alert(
-  supabaseClient
-    ? "STEP 2：SupabaseライブラリOK"
-    : "STEP 2：Supabaseライブラリなし"
-);
-const statusBox = document.createElement("div");
+let supabaseClient = null;
 
-statusBox.style.cssText = `
-  position:fixed;
-  bottom:20px;
-  left:20px;
-  z-index:999999;
-  background:#222;
-  color:white;
-  padding:15px;
-  border:2px solid red;
-`;
+try {
+  if (
+    !window.supabase ||
+    typeof window.supabase.createClient !== "function"
+  ) {
+    throw new Error("Supabaseライブラリが読み込まれていません");
+  }
 
-statusBox.textContent = "接続テスト開始...";
-document.body.appendChild(statusBox);
+  supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
 
-if (!supabaseClient) {
-  statusBox.textContent =
-    "Supabaseライブラリを読み込めませんでした";
-} else {
-  supabaseClient
-    .from("videos")
-    .select("id")
-    .limit(1)
-    .then(({ error }) => {
-      statusBox.textContent = error
-        ? "通信エラー: " + error.message
-        : "Supabase接続成功！";
-    });
+  alert("STEP 2：Supabase初期化成功！");
+} catch (error) {
+  alert("初期化エラー：" + error.message);
 }
 
 console.log("Supabase connected!");// ======================================

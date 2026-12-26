@@ -277,7 +277,6 @@ console.log("YanwaTube initialized!");
 // ======================================
 
 (async function () {
-  const result = document.createElement("div");
 
   result.style.cssText = `
     position: fixed;

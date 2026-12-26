@@ -42,47 +42,6 @@ if (!supabaseClient) {
 }
 
 console.log("Supabase connected!");// ======================================
-// ======================================
-// SUPABASE CONNECTION TEST
-// ======================================
-
-(async function () {
-  const result = document.createElement("div");
-
-  result.style.cssText = `
-    position: fixed;
-    bottom: 20px;
-    left: 20px;
-    z-index: 99999;
-    background: #222;
-    color: white;
-    padding: 16px;
-    border: 2px solid #ff3030;
-    border-radius: 10px;
-    font-size: 14px;
-  `;
-
-  result.textContent = "Supabase接続を確認中...";
-  document.body.appendChild(result);
-
-  try {
-    const { error } = await supabaseClient
-      .from("videos")
-      .select("id")
-      .limit(1);
-
-    if (error) {
-      result.textContent =
-        "接続エラー: " + error.message;
-    } else {
-      result.textContent =
-        "Supabase接続成功！";
-    }
-  } catch (error) {
-    result.textContent =
-      "エラー: " + error.message;
-  }
-})();
 // YanwaTube
 // Main JavaScript
 // ======================================
@@ -312,3 +271,44 @@ document.getElementById("profile-button")
 displayVideos(videos);
 
 console.log("YanwaTube initialized!");
+
+// ======================================
+// SUPABASE CONNECTION TEST
+// ======================================
+
+(async function () {
+  const result = document.createElement("div");
+
+  result.style.cssText = `
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 999999;
+    background: #222;
+    color: white;
+    padding: 16px;
+    border: 2px solid #ff3030;
+    border-radius: 10px;
+  `;
+
+  result.textContent = "Supabase接続確認中...";
+  document.body.appendChild(result);
+
+  if (!supabaseClient) {
+    result.textContent = "Supabaseライブラリが読み込まれていません";
+    return;
+  }
+
+  try {
+    const { error } = await supabaseClient
+      .from("videos")
+      .select("id")
+      .limit(1);
+
+    result.textContent = error
+      ? "通信エラー: " + error.message
+      : "Supabase接続成功！";
+  } catch (error) {
+    result.textContent = "エラー: " + error.message;
+  }
+})();

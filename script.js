@@ -288,6 +288,7 @@ async function loadVideos() {
       </div>
     `;
 
+    alert("詳しいエラー：" + error.message);
     console.error(error);
   }
 }

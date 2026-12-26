@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f0f0f">
+  <title>YanwaTube</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <button class="icon-button" id="menu-button">☰</button>
+
+    <a href="#" class="logo">
+      <span class="logo-icon">▶</span>
+      <span>YanwaTube</span>
+    </a>
+
+    <form class="search-box" id="search-form">
+      <input type="search" id="search-input"
+        placeholder="動画を検索">
+      <button type="submit">⌕</button>
+    </form>
+
+    <div class="header-right">
+      <button class="icon-button" id="upload-button">＋ 投稿</button>
+      <button class="icon-button" id="profile-button">👤</button>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <button class="nav-item active" data-category="all">⌂ ホーム</button>
+      <button class="nav-item" data-category="popular">🔥 人気動画</button>
+      <button class="nav-item" data-category="new">◷ 新着動画</button>
+      <hr>
+      <button class="nav-item" data-category="game">🎮 ゲーム</button>
+      <button class="nav-item" data-category="music">🎵 音楽</button>
+      <button class="nav-item" data-category="other">📺 その他</button>
+      <hr>
+      <button class="nav-item" id="history-button">◴ 視聴履歴</button>
+      <button class="nav-item" id="favorite-button">♡ お気に入り</button>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+
+    <div class="category-bar">
+      <button class="category-chip active" data-category="all">すべて</button>
+      <button class="category-chip" data-category="game">ゲーム</button>
+      <button class="category-chip" data-category="music">音楽</button>
+      <button class="category-chip" data-category="other">その他</button>
+    </div>
+
+    <section class="video-section">
+      <h2 id="section-title">おすすめ動画</h2>
+
+      <div class="video-grid" id="video-grid">
+        <div class="empty-state">
+          <div>▶</div>
+          <h3>YanwaTubeへようこそ！</h3>
+          <p>動画はまだありません。</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal" id="upload-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="close-upload">×</button>
+      <h2>動画を投稿</h2>
+      <p>動画投稿機能は次の開発段階で追加します。</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

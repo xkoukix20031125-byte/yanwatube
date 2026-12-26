@@ -1,7 +1,7 @@
 alert("STEP 1：script.js開始");
 // SUPABASE CONNECTION
 
-const SUPABASE_URL = "rkgknztugqaynqfdnvou";
+const SUPABASE_URL = "https://rkgknztugqaynqfdnvou.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_6GS1S0pKWbk89tlfs73Z3w_MYwZuDoM";
 
 let supabaseClient = null;

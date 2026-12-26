@@ -11,6 +11,25 @@ const supabaseClient = window.supabase.createClient(
 );
 
 console.log("Supabase connected!");// ======================================
+async function testSupabase() {
+  try {
+    const { data, error } = await supabaseClient
+      .from("videos")
+      .select("id")
+      .limit(1);
+
+    if (error) {
+      alert("Supabase接続エラー: " + error.message);
+      return;
+    }
+
+    alert("Supabase接続成功！");
+  } catch (error) {
+    alert("通信エラー: " + error.message);
+  }
+}
+
+testSupabase();
 // YanwaTube
 // Main JavaScript
 // ======================================

@@ -11,25 +11,47 @@ const supabaseClient = window.supabase.createClient(
 );
 
 console.log("Supabase connected!");// ======================================
-async function testSupabase() {
+// ======================================
+// SUPABASE CONNECTION TEST
+// ======================================
+
+(async function () {
+  const result = document.createElement("div");
+
+  result.style.cssText = `
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 99999;
+    background: #222;
+    color: white;
+    padding: 16px;
+    border: 2px solid #ff3030;
+    border-radius: 10px;
+    font-size: 14px;
+  `;
+
+  result.textContent = "Supabase接続を確認中...";
+  document.body.appendChild(result);
+
   try {
-    const { data, error } = await supabaseClient
+    const { error } = await supabaseClient
       .from("videos")
       .select("id")
       .limit(1);
 
     if (error) {
-      alert("Supabase接続エラー: " + error.message);
-      return;
+      result.textContent =
+        "接続エラー: " + error.message;
+    } else {
+      result.textContent =
+        "Supabase接続成功！";
     }
-
-    alert("Supabase接続成功！");
   } catch (error) {
-    alert("通信エラー: " + error.message);
+    result.textContent =
+      "エラー: " + error.message;
   }
-}
-
-testSupabase();
+})();
 // YanwaTube
 // Main JavaScript
 // ======================================

@@ -1,15 +1,46 @@
 alert("script.js 読み込み成功！");
-// ======================================
 // SUPABASE CONNECTION
-// ======================================
 
 const SUPABASE_URL = "rkgknztugqaynqfdnvou";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_6GS1S0pKWbk89tlfs73Z3w_MYwZuDoM";
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
+const supabaseClient = window.supabase
+  ? window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    )
+  : null;
+
+const statusBox = document.createElement("div");
+
+statusBox.style.cssText = `
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  z-index:999999;
+  background:#222;
+  color:white;
+  padding:15px;
+  border:2px solid red;
+`;
+
+statusBox.textContent = "接続テスト開始...";
+document.body.appendChild(statusBox);
+
+if (!supabaseClient) {
+  statusBox.textContent =
+    "Supabaseライブラリを読み込めませんでした";
+} else {
+  supabaseClient
+    .from("videos")
+    .select("id")
+    .limit(1)
+    .then(({ error }) => {
+      statusBox.textContent = error
+        ? "通信エラー: " + error.message
+        : "Supabase接続成功！";
+    });
+}
 
 console.log("Supabase connected!");// ======================================
 // ======================================

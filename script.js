@@ -1,4 +1,3 @@
-alert("script.js 読み込み成功！");
 // SUPABASE CONNECTION
 
 const SUPABASE_URL = "rkgknztugqaynqfdnvou";

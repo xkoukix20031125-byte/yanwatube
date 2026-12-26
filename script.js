@@ -1,5 +1,16 @@
-
 // ======================================
+// SUPABASE CONNECTION
+// ======================================
+
+const SUPABASE_URL = "rkgknztugqaynqfdnvou";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_6GS1S0pKWbk89tlfs73Z3w_MYwZuDoM";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+console.log("Supabase connected!");// ======================================
 // YanwaTube
 // Main JavaScript
 // ======================================

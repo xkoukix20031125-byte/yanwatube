@@ -1,3 +1,4 @@
+alert("STEP 1：script.js開始");
 // SUPABASE CONNECTION
 
 const SUPABASE_URL = "rkgknztugqaynqfdnvou";
@@ -9,7 +10,11 @@ const supabaseClient = window.supabase
       SUPABASE_PUBLISHABLE_KEY
     )
   : null;
-
+　alert(
+  supabaseClient
+    ? "STEP 2：SupabaseライブラリOK"
+    : "STEP 2：Supabaseライブラリなし"
+);
 const statusBox = document.createElement("div");
 
 statusBox.style.cssText = `

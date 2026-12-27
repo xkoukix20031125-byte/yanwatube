@@ -253,16 +253,20 @@ document.getElementById("profile-button")
 
 async function loadVideos() {
   try {
-    sectionTitle.textContent = "動画を読み込み中...";
+    if (!supabaseClient) {
+      throw new Error("Supabase clientが初期化されていません");
+    }
 
     const { data, error } = await supabaseClient
       .from("videos")
       .select("*")
       .order("created_at", { ascending: false });
 
-    if (error) {
-      throw error;
-    }
+    if (error) throw error;
+
+    console.log("取得した動画:", data);
+
+    sectionTitle.textContent = "おすすめ動画";
 
     const loadedVideos = data.map(video => ({
       title: video.title,
@@ -273,12 +277,11 @@ async function loadVideos() {
       time: new Date(video.created_at).toLocaleDateString("ja-JP")
     }));
 
-    sectionTitle.textContent = "おすすめ動画";
-
     displayVideos(loadedVideos);
 
-    console.log("動画データ読み込み成功！");
   } catch (error) {
+    console.error("動画読み込みエラー:", error);
+
     sectionTitle.textContent = "読み込みエラー";
 
     videoGrid.innerHTML = `
@@ -287,9 +290,6 @@ async function loadVideos() {
         <p>${error.message}</p>
       </div>
     `;
-
-    alert("詳しいエラー：" + error.message);
-    console.error(error);
   }
 }
 
